@@ -470,7 +470,12 @@
             if (!data || !data.icestats) return "";
             let source = data.icestats.source;
             if (Array.isArray(source)) {
-                source = source.find(s => s.listenurl && s.listenurl.includes("/stream")) || source[0];
+                let liveSource = source.find(s => s.listenurl && s.listenurl.includes("/stream"));
+let autodjSource = source.find(s => s.listenurl && s.listenurl.includes("/autodj"));
+
+// Si hay emisión en directo por /stream y tiene título activo, úsala; si no, pasa a /autodj
+let hasLiveTitle = liveSource && (liveSource.title || liveSource.song || liveSource.yp_currently_playing);
+source = hasLiveTitle ? liveSource : (autodjSource || liveSource || source[0]);
             }
             if (source) {
                 return source.title || source.song || source.yp_currently_playing || "";
