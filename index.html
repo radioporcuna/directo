@@ -23,7 +23,7 @@
             justify-content: flex-start;
             min-height: 100dvh;
             overflow-x: hidden;
-            padding: 18px 10px 8px;
+            padding: 22px 10px 8px;
         }
 
         .container {
@@ -40,19 +40,19 @@
         .station-header {
             width: 100%;
             margin-top: 0;
-            margin-bottom: 22px;
+            margin-bottom: 26px;
         }
 
         h1 {
-            font-size: 1.68rem;
+            font-size: 1.72rem;
             font-weight: 800;
             line-height: 1.12;
             letter-spacing: -0.5px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .subtitle {
-            font-size: 0.96rem;
+            font-size: 0.98rem;
             color: #ff7b89;
             font-weight: 600;
             line-height: 1.25;
@@ -61,8 +61,8 @@
 
         /* Cuadrado grande para las portadas de los álbumes */
         .artwork-container {
-            width: 176px;
-            height: 176px;
+            width: 184px;
+            height: 184px;
             border-radius: 15px;
             box-shadow: 0 0 20px rgba(255, 30, 60, 0.5);
             overflow: hidden;
@@ -82,12 +82,12 @@
             display: block;
         }
 
-        /* Caja Sonando Ahora + 2 Vúmetros clásicos de aguja L / R */
+        /* Caja Sonando Ahora + Vúmetros L / R */
         .now-playing-box {
             width: 100%;
             background-color: #1a1a1a;
             border-radius: 10px;
-            padding: 8px 10px;
+            padding: 8px 12px;
             text-align: left;
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-left: 3px solid #ff2e4d;
@@ -95,7 +95,7 @@
         }
 
         .now-playing-label {
-            font-size: 0.66rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: #ff2e4d;
             letter-spacing: 0.5px;
@@ -104,7 +104,7 @@
         }
 
         .now-playing-title {
-            font-size: 1.02rem;
+            font-size: 1.06rem;
             font-weight: 700;
             color: #ffffff;
             line-height: 1.2;
@@ -114,7 +114,7 @@
         }
 
         .now-playing-artist {
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             color: #c2c2c2;
             line-height: 1.2;
             margin-top: 2px;
@@ -123,81 +123,42 @@
             text-overflow: ellipsis;
         }
 
-        .vu-grid {
+        .vu-meters {
             margin-top: 7px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .vu-dial-card {
-            background: radial-gradient(circle at 50% 100%, #2a2417 0%, #14120d 85%);
-            border: 1px solid rgba(255, 200, 90, 0.22);
-            border-radius: 7px;
-            padding: 4px 6px 3px;
-            position: relative;
-            overflow: hidden;
-            height: 44px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            gap: 4px;
         }
 
-        .vu-arc {
-            position: absolute;
-            left: 50%;
-            bottom: -26px;
-            transform: translateX(-50%);
-            width: 112px;
-            height: 62px;
-            border-radius: 999px 999px 0 0;
-            border-top: 2px solid rgba(255, 220, 140, 0.45);
-            border-right: 2px solid rgba(255, 46, 77, 0.75);
-            pointer-events: none;
-        }
-
-        .vu-needle {
-            position: absolute;
-            left: 50%;
-            bottom: 4px;
-            width: 2px;
-            height: 33px;
-            background-color: #ff3b57;
-            transform-origin: 50% 100%;
-            transform: translateX(-50%) rotate(-46deg);
-            transition: transform 0.09s ease-out;
-            border-radius: 2px;
-            box-shadow: 0 0 6px rgba(255, 59, 87, 0.55);
-            z-index: 2;
-        }
-
-        .vu-pivot {
-            position: absolute;
-            left: 50%;
-            bottom: 1px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: #e6c677;
-            transform: translateX(-50%);
-            z-index: 3;
-        }
-
-        .vu-dial-footer {
+        .vu-row {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            font-size: 0.66rem;
-            font-weight: 800;
-            color: #f3d286;
-            letter-spacing: 0.4px;
-            z-index: 4;
+            align-items: center;
+            gap: 7px;
         }
 
-        .vu-db {
-            font-size: 0.55rem;
+        .vu-ch {
+            width: 14px;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: #ff6b7d;
+            color: #aaaaaa;
+            text-align: center;
+        }
+
+        .vu-track {
+            flex: 1;
+            height: 8px;
+            background-color: #101010;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .vu-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #2ecc71 0%, #f1c40f 70%, #ff2e4d 100%);
+            transition: width 0.09s linear;
         }
 
         /* Botón largo principal */
@@ -299,11 +260,11 @@
         }
 
         @media (max-height: 740px) {
-            body { padding-top: 12px; }
+            body { padding-top: 14px; }
             .container { gap: 4px; }
-            .station-header { margin-bottom: 14px; }
-            .artwork-container { width: 148px; height: 148px; }
-            h1 { font-size: 1.42rem; }
+            .station-header { margin-bottom: 16px; }
+            .artwork-container { width: 152px; height: 152px; }
+            h1 { font-size: 1.45rem; }
             .play-btn { padding: 8px 12px; }
             .track-box-historial { padding: 4px 8px; }
             .historial-thumb { width: 25px; height: 25px; }
@@ -327,24 +288,14 @@
             <div id="songTitle" class="now-playing-title">Radio Porcuna - En directo</div>
             <div id="songArtist" class="now-playing-artist">106.9 FM</div>
 
-            <div class="vu-grid" aria-hidden="true">
-                <div class="vu-dial-card">
-                    <div class="vu-arc"></div>
-                    <div id="needleL" class="vu-needle"></div>
-                    <div class="vu-pivot"></div>
-                    <div class="vu-dial-footer">
-                        <span>L</span>
-                        <span class="vu-db">0 dB</span>
-                    </div>
+            <div class="vu-meters" aria-hidden="true">
+                <div class="vu-row">
+                    <span class="vu-ch">L</span>
+                    <div class="vu-track"><div id="vuL" class="vu-fill"></div></div>
                 </div>
-                <div class="vu-dial-card">
-                    <div class="vu-arc"></div>
-                    <div id="needleR" class="vu-needle"></div>
-                    <div class="vu-pivot"></div>
-                    <div class="vu-dial-footer">
-                        <span>R</span>
-                        <span class="vu-db">0 dB</span>
-                    </div>
+                <div class="vu-row">
+                    <span class="vu-ch">R</span>
+                    <div class="vu-track"><div id="vuR" class="vu-fill"></div></div>
                 </div>
             </div>
         </div>
@@ -421,29 +372,28 @@
         const artwork = document.getElementById("artwork");
         const songTitle = document.getElementById("songTitle");
         const songArtist = document.getElementById("songArtist");
-        const needleL = document.getElementById("needleL");
-        const needleR = document.getElementById("needleR");
+        const vuL = document.getElementById("vuL");
+        const vuR = document.getElementById("vuR");
 
         const audio = new Audio();
         let isPlaying = false;
         let lastRawTrack = "";
         const artworkCache = {};
 
-        /* Agujas L / R (-46 deg reposo hasta +44 deg pico) */
-        let angleL = -46;
-        let angleR = -46;
+        let levelL = 0;
+        let levelR = 0;
         setInterval(() => {
             if (!isPlaying || audio.paused) {
-                angleL = Math.max(-46, angleL - 7);
-                angleR = Math.max(-46, angleR - 7);
+                levelL = Math.max(0, levelL - 12);
+                levelR = Math.max(0, levelR - 12);
             } else {
-                const targetL = -24 + Math.random() * 66;
-                const targetR = -24 + Math.random() * 66;
-                angleL = angleL * 0.45 + targetL * 0.55;
-                angleR = angleR * 0.45 + targetR * 0.55;
+                const targetL = 18 + Math.random() * 74;
+                const targetR = 18 + Math.random() * 74;
+                levelL = levelL * 0.45 + targetL * 0.55;
+                levelR = levelR * 0.45 + targetR * 0.55;
             }
-            if (needleL) needleL.style.transform = `translateX(-50%) rotate(${angleL.toFixed(1)}deg)`;
-            if (needleR) needleR.style.transform = `translateX(-50%) rotate(${angleR.toFixed(1)}deg)`;
+            if (vuL) vuL.style.width = `${Math.min(100, Math.round(levelL))}%`;
+            if (vuR) vuR.style.width = `${Math.min(100, Math.round(levelR))}%`;
         }, 100);
 
         let wakeLock = null;
