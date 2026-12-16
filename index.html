@@ -1,4 +1,4 @@
-    <style>
+ <style>
         /* Todo el CSS está acotado a #radio-porcuna-player: no toca el resto del blog. */
         #radio-porcuna-player {
           --rpp-bg: #060f24;
@@ -56,7 +56,14 @@
           font-weight: 800; color: var(--rpp-ink);
         }
         #radio-porcuna-player .rpp-name .rpp-fm { color: var(--rpp-accent-strong); white-space: nowrap; }
-        #radio-porcuna-player .rpp-slogan { margin: 6px 0 0; font-size: clamp(.95rem, 3cqw, 1.08rem); color: var(--rpp-ink-soft); font-style: italic; }
+        #radio-porcuna-player .rpp-slogan {
+          margin: 6px 0 0; font-size: clamp(.95rem, 3cqw, 1.08rem); color: var(--rpp-ink-soft); font-style: italic;
+          /* Altura reservada para dos líneas: al cambiar de frase el
+             encabezado no salta aunque una frase ocupe más que otra. */
+          min-height: 2.9em;
+          transition: opacity .45s ease;
+        }
+        #radio-porcuna-player .rpp-slogan.rpp-slogan-out { opacity: 0; }
         #radio-porcuna-player .rpp-meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
         #radio-porcuna-player .rpp-chip {
           display: inline-flex; align-items: center; gap: 7px;
@@ -219,6 +226,7 @@
           #radio-porcuna-player .rpp-dot.rpp-pulse,
           #radio-porcuna-player .rpp-play-btn.rpp-loading svg { animation: none; }
           #radio-porcuna-player .rpp-play-btn,
+          #radio-porcuna-player .rpp-slogan,
           #radio-porcuna-player .rpp-vu-fill { transition: none; }
         }
       </style>
@@ -228,7 +236,7 @@
           <img class="rpp-logo" src="https://radioporcuna.github.io/directo/images.png" alt="Logotipo de Radio Porcuna" width="104" height="104" />
           <div class="rpp-station-text">
             <p class="rpp-name">Radio Porcuna <span class="rpp-fm">106.9 FM</span></p>
-            <p class="rpp-slogan">«La radio de nuestra tierra»</p>
+            <p class="rpp-slogan" id="rppSlogan">«La radio de nuestra tierra»</p>
             <div class="rpp-meta-row">
               <span class="rpp-chip rpp-live"><span class="rpp-dot" id="rppLiveDot" aria-hidden="true"></span> En directo</span>
               <span class="rpp-chip" id="rppQualityChip" hidden></span>
@@ -340,6 +348,7 @@
           var muteIcon = el("rppMuteIcon");
           var historyList = el("rppHistoryList");
           var historyEmpty = el("rppHistoryEmpty");
+          var sloganEl = el("rppSlogan");
 
           var state = "stopped"; // stopped | connecting | playing
           var wantPlay = false;
@@ -351,6 +360,35 @@
           var lastVolume = 1;
 
           audio.volume = 1;
+
+          /* ---------- Frases rotativas de la emisora ----------
+             Las del reproductor antiguo, en su orden, cada 5 segundos,
+             empezando por la primera. Transición suave de opacidad y
+             altura reservada en CSS para que el encabezado no salte.
+             Con «reducir movimiento» activado se queda fija la primera. */
+          (function rotateSlogans() {
+            if (!sloganEl) return;
+            var phrases = [
+              "La radio de nuestra tierra",
+              "Te ponemos de todo",
+              "Online las 24 horas sin parar",
+              "El sonido de los 90s en directo",
+              "Radio hits de los 90",
+              "La mejor variedad musical",
+              "Conecta con los mejores recuerdos"
+            ];
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduce) return; // se queda la primera, fija
+            var idx = 0;
+            setInterval(function () {
+              sloganEl.classList.add("rpp-slogan-out");
+              setTimeout(function () {
+                idx = (idx + 1) % phrases.length;
+                sloganEl.textContent = "«" + phrases[idx] + "»";
+                sloganEl.classList.remove("rpp-slogan-out");
+              }, 460);
+            }, 5000);
+          })();
 
           /* ---------- Pantalla encendida mientras suena (Wake Lock) ----------
              Como en el reproductor antiguo: al sonar, la pantalla del móvil
