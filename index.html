@@ -1,5 +1,4 @@
-->
-      <style>
+    <style>
         /* Todo el CSS está acotado a #radio-porcuna-player: no toca el resto del blog. */
         #radio-porcuna-player {
           --rpp-bg: #060f24;
@@ -353,6 +352,45 @@
 
           audio.volume = 1;
 
+          /* ---------- Pantalla encendida mientras suena (Wake Lock) ----------
+             Como en el reproductor antiguo: al sonar, la pantalla del móvil
+             no se apaga. Se pide solo durante la reproducción, se suelta al
+             pausar y se vuelve a pedir si la página vuelve a estar visible
+             sonando (el navegador lo suelta solo al ocultar la página).
+             Todo va con try/catch y comprobación de soporte: en navegadores
+             sin Wake Lock, o si un iframe/Blogger lo bloquea, la radio
+             sigue funcionando igual y sin errores en pantalla. */
+          var wakeLock = null;
+          function requestWakeLock() {
+            if (!wantPlay || state !== "playing") return;
+            if (!("wakeLock" in navigator)) return;
+            if (document.visibilityState !== "visible") return;
+            try {
+              var req = navigator.wakeLock.request("screen");
+              if (req && req.then) {
+                req.then(function (lock) {
+                  wakeLock = lock;
+                  if (lock && lock.addEventListener) {
+                    lock.addEventListener("release", function () {
+                      if (wakeLock === lock) wakeLock = null;
+                    });
+                  }
+                  /* Si se pausó mientras se pedía, se suelta enseguida. */
+                  if (!wantPlay || state !== "playing") releaseWakeLock();
+                }, function () { /* bloqueado o sin permiso: sin más */ });
+              }
+            } catch (e) { /* sin soporte: la radio sigue igual */ }
+          }
+          function releaseWakeLock() {
+            if (!wakeLock) return;
+            try {
+              var lock = wakeLock;
+              wakeLock = null;
+              var p = lock.release();
+              if (p && p.catch) p.catch(function () {});
+            } catch (e) { /* ya estaba suelto */ }
+          }
+
           /* ---------- Textos genéricos que no son canciones ---------- */
           var GENERIC = ["", "-", "unknown", "desconocido", "sin titulo", "sin título",
             "radio porcuna", "radio porcuna 106.9", "106.9 fm", "en directo", "directo",
@@ -530,6 +568,7 @@
           }
           function stop(mensaje) {
             wantPlay = false;
+            releaseWakeLock(); // en pausa la pantalla sí puede apagarse
             if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
             audio.pause();
             audio.removeAttribute("src");
@@ -583,6 +622,7 @@
             statusText.textContent = "En directo.";
             updatePlayUI();
             updateMediaSession();
+            requestWakeLock(); // que no se apague la pantalla sonando
           });
           audio.addEventListener("waiting", function () {
             if (wantPlay) { state = "connecting"; updatePlayUI(); statusText.textContent = "Recuperando la señal…"; }
@@ -805,7 +845,12 @@
           fetchMetadata();
           setInterval(fetchMetadata, POLL_MS);
           document.addEventListener("visibilitychange", function () {
-            if (document.visibilityState === "visible") fetchMetadata();
+            if (document.visibilityState === "visible") {
+              fetchMetadata();
+              /* El navegador suelta el Wake Lock al ocultar la página:
+                 si sigue sonando, se vuelve a pedir al volver. */
+              requestWakeLock();
+            }
           });
 
           /* ---------- Media Session (controles del sistema) ---------- */
