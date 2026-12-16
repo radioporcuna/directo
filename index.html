@@ -23,7 +23,7 @@
             justify-content: flex-start;
             min-height: 100dvh;
             overflow-x: hidden;
-            padding: 22px 10px 8px;
+            padding: 20px 10px 12px;
         }
 
         .container {
@@ -33,14 +33,14 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 5px;
+            gap: 8px;
         }
 
         /* Cabecera más arriba, letras más grandes y buena separación antes de la carátula */
         .station-header {
             width: 100%;
             margin-top: 0;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
 
         h1 {
@@ -82,12 +82,12 @@
             display: block;
         }
 
-        /* Caja Sonando Ahora + Vúmetros L / R */
+        /* Caja Sonando Ahora */
         .now-playing-box {
             width: 100%;
             background-color: #1a1a1a;
             border-radius: 10px;
-            padding: 8px 12px;
+            padding: 10px 12px;
             text-align: left;
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-left: 3px solid #ff2e4d;
@@ -95,70 +95,32 @@
         }
 
         .now-playing-label {
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: #ff2e4d;
             letter-spacing: 0.5px;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
             text-transform: uppercase;
         }
 
         .now-playing-title {
-            font-size: 1.06rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: #ffffff;
-            line-height: 1.2;
+            line-height: 1.22;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .now-playing-artist {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             color: #c2c2c2;
-            line-height: 1.2;
+            line-height: 1.22;
             margin-top: 2px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-        }
-
-        .vu-meters {
-            margin-top: 7px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .vu-row {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .vu-ch {
-            width: 14px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #aaaaaa;
-            text-align: center;
-        }
-
-        .vu-track {
-            flex: 1;
-            height: 8px;
-            background-color: #101010;
-            border-radius: 999px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .vu-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #2ecc71 0%, #f1c40f 70%, #ff2e4d 100%);
-            transition: width 0.09s linear;
         }
 
         /* Botón largo principal */
@@ -168,13 +130,14 @@
             color: #ffffff;
             border: none;
             border-radius: 12px;
-            padding: 9px 14px;
-            font-size: 0.88rem;
+            padding: 11px 14px;
+            font-size: 0.9rem;
             font-weight: 800;
             letter-spacing: 0.5px;
             cursor: pointer;
             box-shadow: 0 4px 14px rgba(255, 30, 60, 0.38);
             transition: transform 0.12s ease, filter 0.15s ease;
+            margin-top: 2px;
         }
 
         .play-btn:hover {
@@ -185,18 +148,19 @@
             transform: scale(0.98);
         }
 
-        /* Historial de 4 canciones anteriores */
+        /* Historial de 4 canciones anteriores ampliado para llenar abajo */
         .historial-seccion {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 7px;
+            margin-top: 4px;
         }
 
         .historial-titulo-seccion {
-            font-size: 0.65rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            color: #aaaaaa;
+            color: #bbbbbb;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             text-align: left;
@@ -205,19 +169,19 @@
         .track-box-historial {
             width: 100%;
             background-color: #1a1a1a;
-            border-radius: 8px;
-            padding: 4px 8px;
+            border-radius: 9px;
+            padding: 7px 10px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-left: 3px solid #ff2e4d;
         }
 
         .historial-thumb {
-            width: 28px;
-            height: 28px;
-            border-radius: 5px;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
             object-fit: cover;
             background-color: #000000;
             flex-shrink: 0;
@@ -232,42 +196,43 @@
         }
 
         .track-label-historial {
-            font-size: 0.5rem;
+            font-size: 0.56rem;
             font-weight: 700;
             color: #ff2e4d;
             letter-spacing: 0.4px;
             text-transform: uppercase;
-            line-height: 1.05;
+            line-height: 1.15;
         }
 
         .track-title-historial {
-            font-size: 0.74rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: #ffffff;
-            line-height: 1.15;
+            line-height: 1.22;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .track-artist-historial {
-            font-size: 0.64rem;
-            color: #a8a8a8;
-            line-height: 1.1;
+            font-size: 0.72rem;
+            color: #b0b0b0;
+            line-height: 1.18;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         @media (max-height: 740px) {
-            body { padding-top: 14px; }
-            .container { gap: 4px; }
-            .station-header { margin-bottom: 16px; }
+            body { padding-top: 12px; }
+            .container { gap: 5px; }
+            .station-header { margin-bottom: 14px; }
             .artwork-container { width: 152px; height: 152px; }
             h1 { font-size: 1.45rem; }
-            .play-btn { padding: 8px 12px; }
-            .track-box-historial { padding: 4px 8px; }
-            .historial-thumb { width: 25px; height: 25px; }
+            .play-btn { padding: 9px 12px; }
+            .historial-seccion { gap: 5px; }
+            .track-box-historial { padding: 5px 8px; }
+            .historial-thumb { width: 30px; height: 30px; }
         }
     </style>
 </head>
@@ -287,17 +252,6 @@
             <div class="now-playing-label">SONANDO AHORA:</div>
             <div id="songTitle" class="now-playing-title">Radio Porcuna - En directo</div>
             <div id="songArtist" class="now-playing-artist">106.9 FM</div>
-
-            <div class="vu-meters" aria-hidden="true">
-                <div class="vu-row">
-                    <span class="vu-ch">L</span>
-                    <div class="vu-track"><div id="vuL" class="vu-fill"></div></div>
-                </div>
-                <div class="vu-row">
-                    <span class="vu-ch">R</span>
-                    <div class="vu-track"><div id="vuR" class="vu-fill"></div></div>
-                </div>
-            </div>
         </div>
 
         <button id="playBtn" class="play-btn" type="button">ESCUCHAR EN DIRECTO</button>
@@ -372,29 +326,11 @@
         const artwork = document.getElementById("artwork");
         const songTitle = document.getElementById("songTitle");
         const songArtist = document.getElementById("songArtist");
-        const vuL = document.getElementById("vuL");
-        const vuR = document.getElementById("vuR");
 
         const audio = new Audio();
         let isPlaying = false;
         let lastRawTrack = "";
         const artworkCache = {};
-
-        let levelL = 0;
-        let levelR = 0;
-        setInterval(() => {
-            if (!isPlaying || audio.paused) {
-                levelL = Math.max(0, levelL - 12);
-                levelR = Math.max(0, levelR - 12);
-            } else {
-                const targetL = 18 + Math.random() * 74;
-                const targetR = 18 + Math.random() * 74;
-                levelL = levelL * 0.45 + targetL * 0.55;
-                levelR = levelR * 0.45 + targetR * 0.55;
-            }
-            if (vuL) vuL.style.width = `${Math.min(100, Math.round(levelL))}%`;
-            if (vuR) vuR.style.width = `${Math.min(100, Math.round(levelR))}%`;
-        }, 100);
 
         let wakeLock = null;
         async function requestWakeLock() {
