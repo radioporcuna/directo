@@ -123,32 +123,51 @@
             text-overflow: ellipsis;
         }
 
-        /* Vúmetro / Barras de sonido encima del botón rojo */
-        .vumeter-box {
+        /* Vúmetro estéreo L y R encima del botón rojo */
+        .vumeter-stereo {
             width: 100%;
-            height: 36px;
             background-color: #141414;
             border-radius: 10px;
-            padding: 6px 10px;
+            padding: 8px 12px;
             border: 1px solid rgba(255, 46, 77, 0.25);
             display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 3px;
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
         }
 
-        .vu-bar {
+        .vu-channel {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vu-label {
+            width: 14px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #ff7b89;
+            text-align: center;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .vu-track {
             flex: 1;
-            height: 15%;
-            background: linear-gradient(180deg, #ff7b89 0%, #ff2e4d 45%, #8f0e22 100%);
-            border-radius: 2px 2px 1px 1px;
-            transition: height 0.12s ease-out;
-            box-shadow: 0 0 6px rgba(255, 46, 77, 0.25);
+            height: 9px;
+            background-color: #0b0b0b;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .vumeter-box.playing .vu-bar {
-            box-shadow: 0 0 8px rgba(255, 46, 77, 0.55);
+        .vu-fill {
+            width: 8%;
+            height: 100%;
+            background: linear-gradient(90deg, #7a0c1d 0%, #ff2e4d 68%, #ff8fa0 100%);
+            border-radius: 5px;
+            transition: width 0.11s ease-out;
+            box-shadow: 0 0 8px rgba(255, 46, 77, 0.45);
         }
 
         /* Botón largo principal */
@@ -257,7 +276,8 @@
             .station-header { margin-bottom: 14px; }
             .artwork-container { width: 152px; height: 152px; }
             h1 { font-size: 1.45rem; }
-            .vumeter-box { height: 28px; padding: 4px 8px; }
+            .vumeter-stereo { padding: 6px 10px; gap: 4px; }
+            .vu-track { height: 7px; }
             .play-btn { padding: 9px 12px; }
             .historial-seccion { gap: 5px; }
             .track-box-historial { padding: 5px 8px; }
@@ -283,8 +303,21 @@
             <div id="songArtist" class="now-playing-artist">106.9 FM</div>
         </div>
 
-        <!-- Barras de sonido (vúmetro) -->
-        <div id="vumeter" class="vumeter-box" aria-hidden="true"></div>
+        <!-- Vúmetro estéreo L y R -->
+        <div class="vumeter-stereo" aria-hidden="true">
+            <div class="vu-channel">
+                <span class="vu-label">L</span>
+                <div class="vu-track">
+                    <div id="vuBarL" class="vu-fill"></div>
+                </div>
+            </div>
+            <div class="vu-channel">
+                <span class="vu-label">R</span>
+                <div class="vu-track">
+                    <div id="vuBarR" class="vu-fill"></div>
+                </div>
+            </div>
+        </div>
 
         <button id="playBtn" class="play-btn" type="button">ESCUCHAR EN DIRECTO</button>
 
@@ -354,47 +387,34 @@
         }
         setInterval(cambiarTextoRotativo, 5000);
 
-        // --- Configuración del vúmetro ---
-        const vumeter = document.getElementById("vumeter");
-        const NUM_BARS = 24;
-        const vuBars = [];
+        // --- Vúmetro estéreo L y R ---
+        const vuBarL = document.getElementById("vuBarL");
+        const vuBarR = document.getElementById("vuBarR");
         let vuInterval = null;
 
-        if (vumeter) {
-            for (let i = 0; i < NUM_BARS; i++) {
-                const bar = document.createElement("div");
-                bar.className = "vu-bar";
-                vumeter.appendChild(bar);
-                vuBars.push(bar);
-            }
-        }
-
         function startVuMeter() {
-            if (!vumeter) return;
-            vumeter.classList.add("playing");
+            if (!vuBarL || !vuBarR) return;
             if (vuInterval) clearInterval(vuInterval);
             vuInterval = setInterval(() => {
-                vuBars.forEach((bar, index) => {
-                    // Simula una curva más alta en el centro y más dinámica en los lados
-                    const centerWeight = 1 - Math.abs(index - (NUM_BARS - 1) / 2) / (NUM_BARS / 1.4);
-                    const level = Math.max(12, Math.min(100, Math.round((Math.random() * 80 + 18) * (0.65 + centerWeight * 0.45))));
-                    bar.style.height = level + "%";
-                });
-            }, 130);
+                const base = 35 + Math.random() * 58;
+                const diffL = (Math.random() - 0.5) * 24;
+                const diffR = (Math.random() - 0.5) * 24;
+                const levelL = Math.max(12, Math.min(100, Math.round(base + diffL)));
+                const levelR = Math.max(12, Math.min(100, Math.round(base + diffR)));
+                vuBarL.style.width = levelL + "%";
+                vuBarR.style.width = levelR + "%";
+            }, 120);
         }
 
         function stopVuMeter() {
-            if (!vumeter) return;
-            vumeter.classList.remove("playing");
             if (vuInterval) {
                 clearInterval(vuInterval);
                 vuInterval = null;
             }
-            vuBars.forEach(bar => {
-                bar.style.height = "15%";
-            });
+            if (vuBarL) vuBarL.style.width = "8%";
+            if (vuBarR) vuBarR.style.width = "8%";
         }
-        // --- Fin vúmetro ---
+        // --- Fin vúmetro L y R ---
 
         const playBtn = document.getElementById("playBtn");
         const artwork = document.getElementById("artwork");
