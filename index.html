@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff2e4d">
     <title>Radio Porcuna</title>
+    <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/png" href="./images.png">
     <link rel="apple-touch-icon" href="./images.png">
     <style>
@@ -617,6 +619,13 @@
                 return source.title || source.song || source.yp_currently_playing || "";
             }
             return "";
+        }
+
+        // Registro del Service Worker para PWA
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            });
         }
 
         setInterval(fetchMetadata, 2000);
