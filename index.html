@@ -11,8 +11,9 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            
-        }        body {
+        }
+
+        body {
             background-color: #121212;
             color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -122,6 +123,34 @@
             text-overflow: ellipsis;
         }
 
+        /* Vúmetro / Barras de sonido encima del botón rojo */
+        .vumeter-box {
+            width: 100%;
+            height: 36px;
+            background-color: #141414;
+            border-radius: 10px;
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 46, 77, 0.25);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 3px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .vu-bar {
+            flex: 1;
+            height: 15%;
+            background: linear-gradient(180deg, #ff7b89 0%, #ff2e4d 45%, #8f0e22 100%);
+            border-radius: 2px 2px 1px 1px;
+            transition: height 0.12s ease-out;
+            box-shadow: 0 0 6px rgba(255, 46, 77, 0.25);
+        }
+
+        .vumeter-box.playing .vu-bar {
+            box-shadow: 0 0 8px rgba(255, 46, 77, 0.55);
+        }
+
         /* Botón largo principal */
         .play-btn {
             width: 100%;
@@ -228,6 +257,7 @@
             .station-header { margin-bottom: 14px; }
             .artwork-container { width: 152px; height: 152px; }
             h1 { font-size: 1.45rem; }
+            .vumeter-box { height: 28px; padding: 4px 8px; }
             .play-btn { padding: 9px 12px; }
             .historial-seccion { gap: 5px; }
             .track-box-historial { padding: 5px 8px; }
@@ -252,6 +282,9 @@
             <div id="songTitle" class="now-playing-title">Radio Porcuna - En directo</div>
             <div id="songArtist" class="now-playing-artist">106.9 FM</div>
         </div>
+
+        <!-- Barras de sonido (vúmetro) -->
+        <div id="vumeter" class="vumeter-box" aria-hidden="true"></div>
 
         <button id="playBtn" class="play-btn" type="button">ESCUCHAR EN DIRECTO</button>
 
@@ -321,6 +354,48 @@
         }
         setInterval(cambiarTextoRotativo, 5000);
 
+        // --- Configuración del vúmetro ---
+        const vumeter = document.getElementById("vumeter");
+        const NUM_BARS = 24;
+        const vuBars = [];
+        let vuInterval = null;
+
+        if (vumeter) {
+            for (let i = 0; i < NUM_BARS; i++) {
+                const bar = document.createElement("div");
+                bar.className = "vu-bar";
+                vumeter.appendChild(bar);
+                vuBars.push(bar);
+            }
+        }
+
+        function startVuMeter() {
+            if (!vumeter) return;
+            vumeter.classList.add("playing");
+            if (vuInterval) clearInterval(vuInterval);
+            vuInterval = setInterval(() => {
+                vuBars.forEach((bar, index) => {
+                    // Simula una curva más alta en el centro y más dinámica en los lados
+                    const centerWeight = 1 - Math.abs(index - (NUM_BARS - 1) / 2) / (NUM_BARS / 1.4);
+                    const level = Math.max(12, Math.min(100, Math.round((Math.random() * 80 + 18) * (0.65 + centerWeight * 0.45))));
+                    bar.style.height = level + "%";
+                });
+            }, 130);
+        }
+
+        function stopVuMeter() {
+            if (!vumeter) return;
+            vumeter.classList.remove("playing");
+            if (vuInterval) {
+                clearInterval(vuInterval);
+                vuInterval = null;
+            }
+            vuBars.forEach(bar => {
+                bar.style.height = "15%";
+            });
+        }
+        // --- Fin vúmetro ---
+
         const playBtn = document.getElementById("playBtn");
         const artwork = document.getElementById("artwork");
         const songTitle = document.getElementById("songTitle");
@@ -354,6 +429,7 @@
                     await audio.play();
                     playBtn.innerText = "PAUSAR EMISIÓN";
                     isPlaying = true;
+                    startVuMeter();
                     await requestWakeLock();
                 } catch (err) {
                     alert("No se pudo conectar a la emisión.");
@@ -363,6 +439,7 @@
                 audio.src = "";
                 playBtn.innerText = "ESCUCHAR EN DIRECTO";
                 isPlaying = false;
+                stopVuMeter();
                 if (wakeLock !== null) {
                     await wakeLock.release();
                     wakeLock = null;
