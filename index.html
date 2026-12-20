@@ -296,7 +296,7 @@
         </div>
 
         <div class="artwork-container">
-            <img id="artwork" class="artwork" src="https://cdn-profiles.tunein.com/s225357/images/logog.jpg" alt="Portada del álbum">
+            <img id="artwork" onerror="if(!this.src.endsWith('disco-girando.gif'))this.src='./disco-girando.gif'" class="artwork" src="./disco-girando.gif" alt="Portada del álbum">
         </div>
 
         <div class="now-playing-box">
@@ -327,7 +327,7 @@
             <div class="historial-titulo-seccion">Canciones anteriores</div>
 
             <div class="track-box-historial">
-                <img id="thumb-1" class="historial-thumb" src="https://cdn-profiles.tunein.com/s225357/images/logog.jpg" alt="Portada">
+                <img id="thumb-1" class="historial-thumb" src="./disco-girando.gif" alt="Portada">
                 <div class="historial-info">
                     <div class="track-label-historial">Anterior 1</div>
                     <div id="hist-title-1" class="track-title-historial">Esperando...</div>
@@ -336,7 +336,7 @@
             </div>
 
             <div class="track-box-historial">
-                <img id="thumb-2" class="historial-thumb" src="https://cdn-profiles.tunein.com/s225357/images/logog.jpg" alt="Portada">
+                <img id="thumb-2" class="historial-thumb" src="./disco-girando.gif" alt="Portada">
                 <div class="historial-info">
                     <div class="track-label-historial">Anterior 2</div>
                     <div id="hist-title-2" class="track-title-historial">Esperando...</div>
@@ -345,7 +345,7 @@
             </div>
 
             <div class="track-box-historial">
-                <img id="thumb-3" class="historial-thumb" src="https://cdn-profiles.tunein.com/s225357/images/logog.jpg" alt="Portada">
+                <img id="thumb-3" class="historial-thumb" src="./disco-girando.gif" alt="Portada">
                 <div class="historial-info">
                     <div class="track-label-historial">Anterior 3</div>
                     <div id="hist-title-3" class="track-title-historial">Esperando...</div>
@@ -354,7 +354,7 @@
             </div>
 
             <div class="track-box-historial">
-                <img id="thumb-4" class="historial-thumb" src="https://cdn-profiles.tunein.com/s225357/images/logog.jpg" alt="Portada">
+                <img id="thumb-4" class="historial-thumb" src="./disco-girando.gif" alt="Portada">
                 <div class="historial-info">
                     <div class="track-label-historial">Anterior 4</div>
                     <div id="hist-title-4" class="track-title-historial">Esperando...</div>
@@ -365,7 +365,7 @@
     </div>
 
     <script>
-        const DEFAULT_LOGO = "https://cdn-profiles.tunein.com/s225357/images/logog.jpg";
+        const DEFAULT_LOGO = "./disco-girando.gif";
         const STREAM_URL = "https://canalretrohits.online:8443/stream";
         const METADATA_URL = "https://canalretrohits.online:8443/status-json.xsl";
 
