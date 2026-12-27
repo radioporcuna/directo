@@ -558,7 +558,7 @@
                 if (historial[i]) {
                     if (titleEl) { titleEl.textContent = historial[i].title; titleEl.title = historial[i].title; }
                     if (artistEl) { artistEl.textContent = historial[i].artist; artistEl.title = historial[i].artist; }
-                    if (thumbEl) { thumbEl.src = historial[i].cover; }
+                    if (thumbEl) { thumbEl.src = (historial[i].title || "").trim().toUpperCase().startsWith("ESTRELLA") ? ESTRELLA_COVER : historial[i].cover; }
                 } else {
                     if (titleEl) titleEl.textContent = "Esperando...";
                     if (artistEl) artistEl.textContent = "-";
