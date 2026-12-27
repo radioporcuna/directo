@@ -365,7 +365,7 @@
     </div>
 
     <script>
-        const DEFAULT_LOGO = "./disco-girando.gif";
+        const DEFAULT_LOGO = "./disco-girando.gif";        const ESTRELLA_COVER = "./estrella.jpg";
         const STREAM_URL = "https://canalretrohits.online:8443/stream";
         const METADATA_URL = "https://canalretrohits.online:8443/status-json.xsl";
 
@@ -470,7 +470,7 @@
         });
 
         function fetchArtworkUrl(artist, title, callback) {
-            let cleanTitle = title.replace(/\([^)]*\)/g, "").trim();
+            let normalizedTitle = (title || "").trim().toUpperCase(); if (normalizedTitle === "ESTRELLA" || normalizedTitle.startsWith("ESTRELLA")) { callback(ESTRELLA_COVER); return; } let cleanTitle = title.replace(/\([^)]*\)/g, "").trim();
             let query = `${artist} ${cleanTitle}`.trim();
             if (artworkCache[query]) {
                 callback(artworkCache[query]);
