@@ -156,20 +156,20 @@
 
         .vu-track {
             flex: 1;
-            height: 9px;
+            position: relative;            height: 11px;
             background-color: #0b0b0b;
             border-radius: 5px;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .vu-fill {
-            width: 8%;
+        .vu-peak { position: absolute; top: 50%; left: 8%; width: 5px; height: 5px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.95); transform: translate(-50%,-50%); transition: left 0.11s ease-out; pointer-events: none; z-index: 2; } .vu-fill {
+            width: 100%; clip-path: inset(0 92% 0 0);
             height: 100%;
-            background: linear-gradient(90deg, #7a0c1d 0%, #ff2e4d 68%, #ff8fa0 100%);
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 52%, #ffd60a 66%, #ffd60a 83%, #ff2e4d 92%, #ff2e4d 100%); -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px); mask-image: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px);
             border-radius: 5px;
-            transition: width 0.11s ease-out;
-            box-shadow: 0 0 8px rgba(255, 46, 77, 0.45);
+            transition: clip-path 0.11s ease-out;
+            box-shadow: none;
         }
 
         /* Botón largo principal */
@@ -310,13 +310,13 @@
             <div class="vu-channel">
                 <span class="vu-label">L</span>
                 <div class="vu-track">
-                    <div id="vuBarL" class="vu-fill"></div>
+                    <div id="vuBarL" class="vu-fill"></div><div id="vuPeakL" class="vu-peak"></div>
                 </div>
             </div>
             <div class="vu-channel">
                 <span class="vu-label">R</span>
                 <div class="vu-track">
-                    <div id="vuBarR" class="vu-fill"></div>
+                    <div id="vuBarR" class="vu-fill"></div><div id="vuPeakR" class="vu-peak"></div>
                 </div>
             </div>
         </div>
@@ -391,7 +391,7 @@
 
         // --- Vúmetro estéreo L y R ---
         const vuBarL = document.getElementById("vuBarL");
-        const vuBarR = document.getElementById("vuBarR");
+        const vuBarR = document.getElementById("vuBarR"); const vuPeakL = document.getElementById("vuPeakL"); const vuPeakR = document.getElementById("vuPeakR"); let peakL = 8, peakR = 8, peakHoldL = 0, peakHoldR = 0; function updateVu(bar, peakEl, level, peak, hold) { bar.style.clipPath = 'inset(0 ' + (100 - level) + '% 0 0)'; if (level >= peak) { peak = level; hold = 8; } else if (hold > 0) { hold--; } else { peak = Math.max(level, peak - 2); } peakEl.style.left = peak + '%'; return [peak, hold]; }
         let vuInterval = null;
 
         function startVuMeter() {
@@ -403,8 +403,8 @@
                 const diffR = (Math.random() - 0.5) * 24;
                 const levelL = Math.max(12, Math.min(100, Math.round(base + diffL)));
                 const levelR = Math.max(12, Math.min(100, Math.round(base + diffR)));
-                vuBarL.style.width = levelL + "%";
-                vuBarR.style.width = levelR + "%";
+                [peakL, peakHoldL] = updateVu(vuBarL, vuPeakL, levelL, peakL, peakHoldL);
+                [peakR, peakHoldR] = updateVu(vuBarR, vuPeakR, levelR, peakR, peakHoldR);
             }, 120);
         }
 
@@ -413,8 +413,8 @@
                 clearInterval(vuInterval);
                 vuInterval = null;
             }
-            if (vuBarL) vuBarL.style.width = "8%";
-            if (vuBarR) vuBarR.style.width = "8%";
+            if (vuBarL) vuBarL.style.clipPath = 'inset(0 92% 0 0)'; if (vuPeakL) vuPeakL.style.left = '8%'; peakL = 8; peakHoldL = 0;
+            if (vuBarR) vuBarR.style.clipPath = 'inset(0 92% 0 0)'; if (vuPeakR) vuPeakR.style.left = '8%'; peakR = 8; peakHoldR = 0;
         }
         // --- Fin vúmetro L y R ---
 
